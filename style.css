@@ -61,3 +61,11 @@ input.ans:focus{border-color:var(--p3)}
 .fxp{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:fall 2.2s ease-in forwards;z-index:9}
 .tog{display:flex;justify-content:space-between;align-items:center;font-weight:700}
 small.mut{opacity:.75}
+
+/* v2: اختيارات + مساعدات + توست */
+.opt{display:block;width:100%;border:3px solid #ddd6fe;border-radius:16px;padding:13px;font:inherit;font-size:19px;font-weight:700;color:#1e1b4b;background:#faf5ff;margin:9px 0;cursor:pointer;text-align:center;transition:transform .08s}
+.opt:active{transform:scale(.98)}
+.opt.right{background:#dcfce7;border-color:var(--ok);color:#166534}
+.opt.wrong{background:#fee2e2;border-color:var(--no);color:#991b1b}
+.opt.gone{opacity:.25;pointer-events:none;text-decoration:line-through}
+.tst{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#2e1065;color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;z-index:99;animation:pop .25s ease both;box-shadow:0 8px 20px #0007;white-space:nowrap}
