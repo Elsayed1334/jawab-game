@@ -78,7 +78,11 @@ function levelQuestions(li) {
   });
 }
 function bankQuestions(cat, n, seed) {
-  const pool = (cat && BANK_BY_CAT[cat]) ? BANK_BY_CAT[cat] : BANK;
+  let pool = (cat && BANK_BY_CAT[cat]) ? BANK_BY_CAT[cat] : BANK;
+  if (S.diff && S.diff !== 'all') {
+    const f = pool.filter(function (x) { return (x[8] || 'متوسط') === S.diff });
+    if (f.length >= Math.min(n, 5)) pool = f;
+  }
   const r = rng(seed || Date.now());
   return shuffle(pool, r).slice(0, n).map(x => {
     const opts = shuffle([x[2], x[3], x[4], x[5]], rng(hash(x[1]) + 11));
@@ -342,10 +346,15 @@ SCR.cats = function () {
     '<button class="btn sm ghost" id="pass">🤝 اتنين على نفس الموبايل</button></div></div>';
   wireBack();
   [...document.querySelectorAll('.catc')].forEach(b => b.onclick = () => catModes(b.dataset.c));
-  $('#mar').onclick = () => quiz({ title: 'ماراثون ٣٠ سؤال', qs: bankQuestions(null, 30), secs: 12, mode: 'marathon', again: () => quiz({ title: 'ماراثون ٣٠ سؤال', qs: bankQuestions(null, 30), secs: 12, mode: 'marathon' }) });
+  $('#mar').onclick = () => marathon();
   $('#kid').onclick = () => kidsMode();
   $('#pass').onclick = () => passPlay();
 };
+function marathon() {
+  const order = { 'سهل': 1, 'متوسط': 2, 'صعب': 3 };
+  const qs = bankQuestions(null, 30).slice().sort(function (a, b) { return (order[a.diffTxt] || 2) - (order[b.diffTxt] || 2) });
+  quiz({ title: 'ماراثون ٣٠ سؤال', qs: qs, secs: 12, mode: 'marathon', again: marathon });
+}
 function catModes(cat) {
   const c = CATS[cat];
   app.innerHTML = '<div class="screen"><div class="top">' + backBtn() + '<span class="pill">' + c.icon + ' ' + c.ar + '</span><span class="pill gold">' + S.score + '</span></div>' +
@@ -558,6 +567,7 @@ SCR.settings = function () {
     '<div class="setrow"><span>الاسم</span><button class="btn sm ghost" id="nm" style="background:#ede9fe;color:#5b21b6">' + esc(S.name || 'مش مسجل') + '</button></div>' +
     '<div class="setrow"><span>اللغة</span><button class="btn sm ghost" id="lg" style="background:#ede9fe;color:#5b21b6">' + (S.lang === 'ar' ? 'العربية' : 'English') + '</button></div>' +
     '<div class="setrow"><span>الصوت</span><button class="btn sm ghost" id="sn" style="background:#ede9fe;color:#5b21b6">' + (S.sound ? '🔊 شغال' : '🔇 مقفول') + '</button></div>' +
+    '<div class="setrow"><span>الصعوبة</span><button class="btn sm ghost" id="df" style="background:#ede9fe;color:#5b21b6">' + (S.diff === 'all' || !S.diff ? 'الكل' : S.diff) + '</button></div>' +
     '<div class="setrow"><span>المساعدات</span><span class="sub" style="color:#5b21b6;margin:0;font-size:14px">حذف ٢ ×' + S.help.f + ' · تلميح ×' + S.help.h + ' · تخطي ×' + S.help.s + ' · وقت ×' + S.help.t + '</span></div>' +
     '<div class="setrow"><span>النسخة</span><span class="sub" id="ver" style="color:#5b21b6;margin:0;font-size:14px">3.0.0</span></div>' +
     '</div>' +
@@ -565,6 +575,10 @@ SCR.settings = function () {
   wireBack();
   $('#nm').onclick = () => registerScreen(() => go('settings'));
   $('#lg').onclick = function () { setLang(S.lang === 'ar' ? 'en' : 'ar'); go('settings') };
+  const dfb = $('#df'); if (dfb) dfb.onclick = function () {
+    const seq = ['all', 'سهل', 'متوسط', 'صعب'];
+    S.diff = seq[(seq.indexOf(S.diff || 'all') + 1) % seq.length]; save(); go('settings');
+  };
   $('#sn').onclick = function () { S.sound = !S.sound; save(); go('settings') };
   $('#rs').onclick = function () {
     if (!confirm('متأكد؟ هتمسح النقاط والنجوم والشارات كلها.')) return;
