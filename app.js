@@ -11,6 +11,16 @@ function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 function today(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
 
+/* ---------- ضم الدفعات الإضافية للبنك ---------- */
+(function () {
+  var extra = (typeof BANK_D2 !== 'undefined') ? BANK_D2 : [];
+  extra.forEach(function (x) {
+    if (BANK.some(function (y) { return y[1] === x[1] })) return;
+    BANK.push(x);
+    (BANK_BY_CAT[x[0]] = BANK_BY_CAT[x[0]] || []).push(x);
+  });
+})();
+
 /* ---------- الترجمة ---------- */
 const TX = {
   ar: { play: 'كمّل المستوى', daily: 'تحدي اليوم', cats: 'الفئات', room: 'غرفة الأصحاب', top: 'المتصدرين', stats: 'إحصائياتي', badges: 'الشارات', settings: 'إعدادات', back: 'رجوع', next: 'التالي', finish: 'خلصنا', score: 'نقطة', correct: 'صح', of: 'من', again: 'إعادة', home: 'الرئيسية', share: 'شارك نتيجتك', retry: 'حاول تاني', you: 'أنت', invite: 'ادعو صاحبك', save: 'حفظ', name: 'اسمك', minutes: 'دقايق', secs: 'ثانية', skip: 'تخطي', hint: 'تلميح', half: 'حذف إجابتين', time: 'وقت إضافي', source: 'المصدر', explanation: 'الشرح' },
@@ -69,7 +79,7 @@ function bankQuestions(cat, n, seed) {
   const r = rng(seed || Date.now());
   return shuffle(pool, r).slice(0, n).map(x => {
     const opts = shuffle([x[2], x[3], x[4], x[5]], rng(hash(x[1]) + 11));
-    return { q: x[1], opts: opts, ci: opts.indexOf(x[2]), cat: x[0], e: x[6] || '', src: x[7] || '', ref: x[1] };
+    return { q: x[1], opts: opts, ci: opts.indexOf(x[2]), cat: x[0], e: x[6] || '', src: x[7] || '', diffTxt: x[8] || '', ref: x[1] };
   });
 }
 
