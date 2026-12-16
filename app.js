@@ -80,7 +80,10 @@ function levelQuestions(li) {
 function bankQuestions(cat, n, seed) {
   let pool = (cat && BANK_BY_CAT[cat]) ? BANK_BY_CAT[cat] : BANK;
   if (S.diff && S.diff !== 'all') {
-    const f = pool.filter(function (x) { return (x[8] || 'متوسط') === S.diff });
+    const f = pool.filter(function (x) {
+      if (S.diff === 'غير مصنّف') return !x[8];
+      return (x[8] || 'متوسط') === S.diff;
+    });
     if (f.length >= Math.min(n, 5)) pool = f;
   }
   const r = rng(seed || Date.now());
@@ -576,7 +579,7 @@ SCR.settings = function () {
   $('#nm').onclick = () => registerScreen(() => go('settings'));
   $('#lg').onclick = function () { setLang(S.lang === 'ar' ? 'en' : 'ar'); go('settings') };
   const dfb = $('#df'); if (dfb) dfb.onclick = function () {
-    const seq = ['all', 'سهل', 'متوسط', 'صعب'];
+    const seq = ['all', 'سهل', 'متوسط', 'صعب', 'غير مصنّف'];
     S.diff = seq[(seq.indexOf(S.diff || 'all') + 1) % seq.length]; save(); go('settings');
   };
   $('#sn').onclick = function () { S.sound = !S.sound; save(); go('settings') };
