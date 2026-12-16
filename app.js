@@ -114,7 +114,7 @@ const BADGES = [
   { id: 'daily7', ar: 'ما بيغيبش', en: 'Unstoppable', ic: '⚡', d: 'تحدي اليوم ٧ أيام', chk: s => (s.dailyStreak || 0) >= 7 },
   { id: 'perfect', ar: '١٠/١٠', en: 'Perfect 10', ic: '💯', d: 'جاوب ١٠ من ١٠ في جولة', chk: s => (s.perfect || 0) >= 1 },
   { id: 'streak10', ar: 'سلسلة نار', en: 'On fire', ic: '🌋', d: 'سلسلة ١٠ إجابات صح ورا بعض', chk: s => (s.maxStreak || 0) >= 10 },
-  { id: 'cats', ar: 'موسوعة', en: 'Encyclopedic', ic: '📚', d: 'العب في ٦ فئات', chk: s => Object.keys(s.catsPlayed || {}).length >= 6 },
+  { id: 'cats', ar: 'موسوعة', en: 'Encyclopedic', ic: '📚', d: 'العب في كل الفئات', chk: s => Object.keys(s.catsPlayed || {}).length >= 6 },
   { id: 'social', ar: 'لعيب اجتماعي', en: 'Social', ic: '👥', d: 'العب غرفة مع صاحبك', chk: s => (s.rooms || 0) >= 1 },
   { id: 'invite', ar: 'داعي الأصحاب', en: 'Recruiter', ic: '📨', d: 'ادعو صاحبك باللينك', chk: s => (s.invites || 0) >= 1 }
 ];
@@ -302,7 +302,7 @@ SCR.home = function () {
   const un = unlocked(), totStars = Object.values(S.stars).reduce((a, b) => a + b, 0);
   const playedDaily = S.lastDaily === today();
   app.innerHTML = '<div class="screen">' +
-    '<div class="top"><div class="brand"><img src="logo-256.png" alt=""><div><b>جاوب لو تقدر</b><small>' + (S.name ? 'أهلًا ' + esc(S.name) : 'اختبر نفسك في ٦ فئات') + '</small></div></div>' +
+    '<div class="top"><div class="brand"><img src="logo-256.png" alt=""><div><b>جاوب لو تقدر</b><small>' + (S.name ? 'أهلًا ' + esc(S.name) : 'اختبر نفسك في ' + Object.keys(CATS).length + ' فئات') + '</small></div></div>' +
     '<button class="pill gold" id="pts">' + S.score + ' ' + T('score') + '</button></div>' +
     '<div class="stats"><div class="stat"><b>' + S.score + '</b><span>' + T('score') + '</span></div><div class="stat"><b>' + totStars + '★</b><span>من ٣٠</span></div><div class="stat"><b>' + (S.dailyStreak || 0) + '🔥</b><span>تحدي اليوم</span></div></div>' +
     '<button class="btn" id="play">' + (un >= LV.length ? 'العب تاني 🔄' : T('play') + ' ' + (un + 1) + ' ▶') + '</button>' +
