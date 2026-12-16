@@ -319,7 +319,12 @@ const CATS = {
   G:{ar:'جغرافيا',en:'Geography',icon:'🌍'},
   M:{ar:'محاسبة',en:'Accounting',icon:'🧾'},
   R:{ar:'رياضة',en:'Sports',icon:'⚽'},
-  I:{ar:'معلومات عامة',en:'General',icon:'💡'}
+  I:{ar:'معلومات عامة',en:'General',icon:'💡'},
+  S:{ar:'علوم',en:'Science',icon:'🔬'},
+  A:{ar:'فن وأدب',en:'Arts',icon:'🎭'},
+  C:{ar:'تقنية',en:'Tech',icon:'💻'},
+  Z:{ar:'ألغاز وأرقام',en:'Puzzles',icon:'🧩'},
+  W:{ar:'عالم الحيوان',en:'Animals',icon:'🦁'}
 };
 const BANK_BY_CAT = {};
 BANK.forEach(function(x){ (BANK_BY_CAT[x[0]] = BANK_BY_CAT[x[0]] || []).push(x); });
