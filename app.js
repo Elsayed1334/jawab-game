@@ -14,7 +14,7 @@ function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 /* ---------- ضم الدفعات الإضافية للبنك ---------- */
 (function () {
   var extra = [];
-  [typeof BANK_D2 !== 'undefined' ? BANK_D2 : null, typeof BANK_M2 !== 'undefined' ? BANK_M2 : null].forEach(function (a) {
+  [typeof BANK_D2 !== 'undefined' ? BANK_D2 : null, typeof BANK_M2 !== 'undefined' ? BANK_M2 : null, typeof BANK_T2 !== 'undefined' ? BANK_T2 : null].forEach(function (a) {
     if (a) extra = extra.concat(a);
   });
   extra.forEach(function (x) {
