@@ -445,10 +445,12 @@ function lobby(code, isHost) {
       (isHost ? '<button class="btn" id="st">ابدأ اللعب ▶</button>' : '<div class="sub" style="color:#5b21b6">مستنيين صاحب الغرفة يبدأ…</div>') + '</div>';
     const st = $('#st'); if (st) st.onclick = function () { Net.roomStart(code).catch(function () { }) };
   }
+  let lastSig = '';
   function tick() {
     Net.roomState(code).then(function (r) {
       if (!r || !r.ok) return;
-      render(r.room);
+      const sig = JSON.stringify(r.room);
+      if (sig !== lastSig) { lastSig = sig; render(r.room) }
       if (r.room.started && !lobby._done) {
         clearInterval(roomPoll); lobby._done = true;
         const qs = (r.room.ids || []).map(function (id) { return BANK[Number(id)] }).filter(Boolean).map(function (x) {
