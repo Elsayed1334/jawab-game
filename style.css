@@ -68,7 +68,7 @@ small.mut{opacity:.75}
 .opt.right{background:#dcfce7;border-color:var(--ok);color:#166534}
 .opt.wrong{background:#fee2e2;border-color:var(--no);color:#991b1b}
 .opt.gone{opacity:.25;pointer-events:none;text-decoration:line-through}
-.tst{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#2e1065;color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;z-index:99;animation:pop .25s ease both;box-shadow:0 8px 20px #0007;white-space:nowrap}
+.tst{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#2e1065;color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;z-index:99;animation:pop .25s ease both;box-shadow:0 8px 20px #0007;white-space:nowrap}
 
 /* ===== v3: فئات وأوضاع وشارات ===== */
 [hidden]{display:none!important}

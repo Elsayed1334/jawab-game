@@ -26,6 +26,9 @@ S = Object.assign({
   lang: 'ar', name: '', pid: '', ref: '', badges: {}, history: [], streak: 0, lastDaily: '', dailyStreak: 0,
   seen: {}, kids: false, games: 0, correctAll: 0, qAll: 0
 }, S || {});
+/* دمج المساعدات (بيانات الإصدار القديم مفيهاش t) */
+S.help = Object.assign({ f: 3, s: 3, h: 3, t: 2 }, S.help || {});
+['f','s','h','t'].forEach(function(k){ if (typeof S.help[k] !== 'number') S.help[k] = k === 't' ? 2 : 3 });
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } }
 if (S.hday !== today()) { S.hday = today(); S.help.f++; S.help.s++; S.help.h++; S.help.t++; save() }
 function setLang(l) { S.lang = l; save(); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; }
