@@ -1,8 +1,0 @@
-/* ===== هوية A على جاوب لو تقدر ===== */
-:root{ --p1:#0b6b4f; --p2:#0d7d5c; --p3:#12855f; --y:#a97a12; --t:#0b6b4f; --w:#1d2a24; }
-body.v-a{ background:#f7f3e9 !important; color:#1d2a24 !important; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }
-body.v-a [class*="card"], body.v-a [class*="tile"], body.v-a [class*="stat"], body.v-a [class*="box"]{
-  background:#fffdf8 !important; color:#1d2a24 !important; border-color:#e3dbc9 !important;
-}
-body.v-a [class*="muted"], body.v-a small{ color:#5a6a61 !important; }
-body.v-a [class*="lvl"]{ background:#fffdf8 !important; color:#1d2a24 !important; }
