@@ -2,7 +2,7 @@
 var BANK_EN = [
 ['E','Which word is the opposite of "ancient"?','modern','old','historic','aged','Ancient means very old; modern is its opposite.','Vocabulary','easy'],
 ['E','Choose the correct past tense of "go".','went','goed','gone','going','The past simple of go is went.','Grammar','easy'],
-['E','Which sentence is correct?','She has two brothers.','She have two brothers.','She has two brother.','She having two brothers.','Third person singular takes "has".','Grammar','easy'],
+['E','Which sentence uses the present simple correctly?','She has two brothers.','She have two brothers.','She has two brother.','She having two brothers.','Third person singular takes "has".','Grammar','easy'],
 ['E','What is the plural of "child"?','children','childs','childes','childrens','Irregular plural: children.','Grammar','easy'],
 ['E','Which preposition fits: "I am good ___ math"?','at','in','on','for','Good at something.','Grammar','easy'],
 ['E','What does "reluctant" mean?','unwilling','excited','careful','angry','Reluctant means not willing.','Vocabulary','medium'],
@@ -49,6 +49,6 @@ var BANK_EN = [
 ['E','What does "break even" mean?','neither profit nor loss','large profit','bankruptcy','a loan','Break even means zero profit.','Business English','medium'],
 ['E','Which word is a modal verb?','should','run','quick','blue','Should is a modal verb.','Grammar','easy'],
 ['E','What does "asset" mean?','a resource of value owned','a debt','an expense','a loss','Assets have value.','Business English','easy'],
-['E','Choose the correct sentence.','Neither of the answers is correct.','Neither of the answers are correct.','Neither of the answer is correct.','Neither answers is correct.','Neither takes a singular verb.','Grammar','hard']
+['E','Choose the correct sentence with "neither of".','Neither of the answers is correct.','Neither of the answers are correct.','Neither of the answer is correct.','Neither answers is correct.','Neither takes a singular verb.','Grammar','hard']
 ];
 if (typeof module !== 'undefined') module.exports = BANK_EN;
