@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elsayed1334.github.io/jawab-game/sitemap.xml
+Sitemap: https://jawab.itqan-ifrs.com/sitemap.xml
