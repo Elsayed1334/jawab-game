@@ -127,6 +127,8 @@ function checkBadges() {
 
 /* ---------- محرك اللعب ---------- */
 let TM = null;
+function isLatin(s){ return !/[\u0600-\u06FF]/.test(String(s||'')); }
+function ltrAttr(s){ return isLatin(s) ? ' dir="ltr" style="text-align:left"' : ''; }
 function quiz(o) {
   const qs = o.qs, secs = o.secs || QLEN, kids = !!o.kids;
   let idx = 0, correct = 0, points = 0, streak = 0, maxStreak = 0, answers = [], t0 = Date.now();
@@ -141,13 +143,13 @@ function quiz(o) {
     app.innerHTML = '<div class="screen">' + head() +
       '<div class="bar"><i id="tbar" style="width:100%"></i></div>' +
       '<div class="card"><div class="chips"><span class="chip">' + (CATS[q.cat] ? CATS[q.cat].icon + ' ' + CATS[q.cat].ar : '❓') + '</span>' + (q.diff ? '<span class="chip d">' + '★'.repeat(q.diff) + '</span>' : '') + '</div>' +
-      '<div class="q">' + esc(q.q) + '</div>' + (q.img ? '<img class="qimg" src="' + esc(q.img) + '" alt="">' : '') + (q.audio ? '<audio class="qaudio" controls src="' + esc(q.audio) + '"></audio>' : '') +
+      '<div class="q"' + ltrAttr(q.q) + '>' + esc(q.q) + '</div>' + (q.img ? '<img class="qimg" src="' + esc(q.img) + '" alt="">' : '') + (q.audio ? '<audio class="qaudio" controls src="' + esc(q.audio) + '"></audio>' : '') +
       '<div id="opts"></div><div id="exp"></div>' +
       (o.helps === false ? '' : '<div class="row hrow"><button class="btn sm ghost hb" id="h50">' + T('half') + ' ×' + helps.f + '</button><button class="btn sm ghost hb" id="hhint">' + T('hint') + ' ×' + helps.h + '</button><button class="btn sm ghost hb" id="hskip">' + T('skip') + ' ×' + helps.s + '</button><button class="btn sm ghost hb" id="htime">' + T('time') + ' ×' + helps.t + '</button></div>') +
       '</div></div>';
     $('#bk').onclick = () => { clearInterval(TM); saveHelp(helps); go('home') };
     const ow = $('#opts');
-    q.opts.forEach((v, i) => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = v; b.onclick = () => answer(i); ow.append(b) });
+    q.opts.forEach((v, i) => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = v; b.dir = isLatin(v) ? 'ltr' : 'rtl'; b.onclick = () => answer(i); ow.append(b) });
     function lock() { [...ow.children].forEach((b, j) => { if (j === q.ci) b.classList.add('right'); b.disabled = true }) }
     function showExp(ok, chosen) {
       const e = $('#exp'); if (!e) return;
