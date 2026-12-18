@@ -137,3 +137,9 @@ small.mut{opacity:.75}
   .printonly table{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
   .printonly th,.printonly td{border:1px solid #999;padding:4px 6px;text-align:right;vertical-align:top}
 }
+
+/* ===== 18 ديسمبر: مفيش عنصر أعرض من الشاشة ===== */
+html,body{max-width:100%;overflow-x:hidden}
+html body > main,html body > #app,html body > #main,html body > .app,html body > .wrap,html body > .page{
+  width:100%!important;box-sizing:border-box}
+html body img,html body video,html body iframe,html body canvas,html body svg{max-width:100%}
